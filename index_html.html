@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e9b8bd">
+<title>Para Yahir 🤍</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600&display=swap');
+
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:'Playfair Display',serif}
+body{
+  overflow-x:hidden;
+  background:radial-gradient(circle at 50% 35%,#f9e6df 0,#e8c7c0 38%,#8f6264 100%);
+  color:#4d3032;
+}
+body:before{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;opacity:.25;
+  background-image:radial-gradient(#fff 1px,transparent 1px);
+  background-size:28px 28px;
+}
+.screen{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:30px 18px;position:relative;
+}
+.hidden{display:none!important}
+
+  15%{opacity:.7}
+  to{transform:translateY(-115vh) rotate(25deg);opacity:0}
+}
+
+.intro{text-align:center;z-index:2}
+.title{
+  color:#fff5f2;font-family:'Great Vibes',cursive;
+  font-size:clamp(50px,12vw,90px);font-weight:400;
+  text-shadow:0 3px 18px rgba(92,48,53,.45);margin:0 0 8px;
+}
+.subtitle{color:#fff8f5;font-size:16px;margin:0 0 28px}
+.tap{color:#fff;font-size:14px;margin-top:20px;opacity:.9}
+
+.envelope{
+  width:min(360px,88vw);height:230px;position:relative;
+  cursor:pointer;margin:auto;filter:drop-shadow(0 18px 20px rgba(65,34,37,.28));
+  transition:transform .3s ease;
+}
+.envelope:hover{transform:translateY(-5px)}
+.env-back{
+  position:absolute;inset:0;background:#fffaf7;border-radius:5px;
+  border:1px solid #eadbd5;
+}
+.env-front{
+  position:absolute;left:0;right:0;bottom:0;height:73%;
+  background:#f7eee9;clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);
+  border-radius:0 0 5px 5px;border-top:1px solid #e4d4cf;
+}
+.flap{
+  position:absolute;left:0;right:0;top:0;height:60%;
+  background:#fffdfb;clip-path:polygon(0 0,100% 0,50% 78%);
+  transform-origin:top;transition:transform .8s ease;z-index:4;
+  border-top:1px solid #eee0da;
+}
+.seal{
+  position:absolute;z-index:6;left:50%;top:52%;transform:translate(-50%,-50%);
+  width:66px;height:66px;border-radius:50%;background:#e59aa2;color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:30px;
+  box-shadow:0 5px 12px rgba(128,64,71,.25);transition:opacity .3s;
+}
+.envelope.open .flap{transform:rotateX(180deg)}
+.envelope.open .seal{opacity:0}
+.envelope.open{cursor:default}
+
+.letter-wrap{width:min(850px,94vw);z-index:2}
+.paper{
+  background:
+    linear-gradient(rgba(255,252,246,.96),rgba(250,240,226,.96)),
+    repeating-linear-gradient(0deg,transparent,transparent 31px,rgba(120,80,60,.05) 32px);
+  border:1px solid #e5d2bd;border-radius:4px;
+  padding:clamp(28px,6vw,60px);
+  box-shadow:0 20px 45px rgba(60,35,35,.28);
+  position:relative;
+}
+.paper:before,.paper:after{
+  content:"♡";position:absolute;color:#d78f98;font-size:30px;
+}
+.paper:before{top:15px;right:20px}.paper:after{bottom:15px;left:20px}
+.letter-title{
+  font-family:'Great Vibes',cursive;font-size:48px;color:#b96f78;
+  margin:0 0 20px;text-align:center;
+}
+#typed{white-space:pre-wrap;line-height:1.9;font-size:16px}
+.cursor{display:inline-block;width:2px;height:1em;background:#9d656d;vertical-align:-2px;animation:blink .8s infinite}
+@keyframes blink{50%{opacity:0}}
+
+.final{
+  text-align:center;z-index:2;color:#fff8f6;max-width:700px;
+}
+.final h2{
+  font-family:'Great Vibes',cursive;font-size:clamp(48px,11vw,78px);
+  font-weight:400;margin:0 0 15px;text-shadow:0 3px 18px rgba(80,35,40,.4)
+}
+.final p{font-size:18px;line-height:1.8;margin:10px auto;max-width:620px}
+.signature{font-family:'Great Vibes',cursive;font-size:52px;margin-top:18px}
+.love-heart{font-size:44px;display:block;margin:10px}
+.music{
+  margin:28px auto 0;width:min(520px,92vw);
+  background:rgba(255,255,255,.15);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.35);border-radius:18px;padding:15px;
+}
+.music small{display:block;margin-bottom:10px;color:#fff}
+.music audio{width:100%}
+.note{font-size:12px!important;opacity:.75;margin-top:9px!important}
+
+button{
+  border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.14);
+  color:#fff;border-radius:30px;padding:12px 24px;font-family:inherit;
+  cursor:pointer;font-size:15px;margin-top:22px;backdrop-filter:blur(5px)
+}
+button:hover{background:rgba(255,255,255,.25)}
+
+.fadeIn{animation:fadeIn 1.2s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+
+@media(max-width:600px){
+  .envelope{height:190px}
+  #typed{font-size:14px;line-height:1.75}
+  .paper{padding:35px 23px}
+}
+</style>
+</head>
+
+<body>
+
+<section class="screen intro" id="intro">
+  <div>
+    <h1 class="title">Para ti, Yahir</h1>
+    
+
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir carta">
+      <div class="env-back"></div>
+      <div class="flap"></div>
+      <div class="env-front"></div>
+      <div class="seal">♡</div>
+    </div>
+
+    <div class="tap">Toca para abrir</div>
+  </div>
+</section>
+
+<section class="screen letter-wrap hidden" id="letterScreen">
+  <article class="paper fadeIn">
+    <h2 class="letter-title">Yahir:</h2>
+    <div id="typed"></div>
+  </article>
+</section>
+
+
+
+<script>
+const letter = `Yahir:
+
+No sé exactamente por todo lo que estás pasando ni si existen palabras suficientes para hacerte sentir un poquito mejor, pero quería escribirte esto porque hay algo que necesito que sepas, no estás solo.
+
+Sé que últimamente las cosas no han sido fáciles para ti y sé que incluso has pensado en renunciar a algo que amas muchísimo, algo que forma una parte muy importante de ti que es la música. Y aunque entiendo que quizá ahora mismo estés cansado, frustrado o simplemente sientas que ya no puedes más, quiero pedirte que no tomes una decisión pensando que no eres capaz.
+
+Yo confío muchísimo en ti. Sé que no es fácil y que habrá días en los que todo parezca imposible, pero también sé que eres capaz de salir adelante. Tal vez tengas que descansar, cambiar algunas cosas o tomarte un tiempo para volver a encontrar tus ganas, y eso también está bien. No tienes que tener todo resuelto ahora mismo.
+
+Solo quiero que recuerdes por qué empezaste. Recuerda todo lo que has trabajado, todo lo que has aprendido y todas las veces que has seguido adelante incluso cuando las cosas se pusieron difíciles. No dejes que un momento complicado te haga olvidar todo lo que eres capaz de hacer.
+
+Y quiero que sepas que, pase lo que pase, yo voy a estar para apoyarte. No solamente cuando todo esté bien, sino también cuando tengas días malos, cuando dudes de ti o cuando sientas que ya no puedes. No tienes que demostrarme nada para que yo crea en ti.
+Yo ya creo en ti.
+
+También quiero decirte que te amo muchísimo. Y haya pasado lo que haya pasado entre nosotros, eso no cambia el cariño que te tengo. Todos cometemos errores, todos nos equivocamos y todos tenemos cosas de las que aprender. No creo que una persona deba ser definida únicamente por sus errores, sino también por lo que hace después de cometerlos.
+
+No quiero presionarte ni decirte qué tienes que hacer con tu vida. Solo quiero recordarte que si la música realmente es lo que amas, no te rindas por un momento difícil. Y si algún día decides continuar, quiero que recuerdes que hay alguien que cree en ti incluso cuando tú mismo dudes.
+
+Quizá no pueda arreglar lo que estás viviendo, pero sí puedo estar ahí para escucharte, apoyarte y recordarte que puedes con esto.
+
+No te rindas todavía. Confía un poquito en ti, aunque ahora sea difícil. Yo confío en ti por los dos.
+
+Te quiero muchísimo, Yahir.
+Y pase lo que pase, siempre voy a desear verte cumplir todo aquello que alguna vez soñaste.
+
+Con muchísimo cariño,
+Sam.`;
+
+const envelope = document.getElementById('envelope');
+const intro = document.getElementById('intro');
+const letterScreen = document.getElementById('letterScreen');
+const typed = document.getElementById('typed');
+const cursor = document.getElementById('cursor');
+
+let typingTimer;
+let opened = false;
+
+
+
+function openLetter(){
+  if(opened) return;
+  opened=true;
+  envelope.classList.add('open');
+
+  setTimeout(()=>{
+    intro.classList.add('hidden');
+    letterScreen.classList.remove('hidden');
+    typed.textContent = letter;
+    window.scrollTo({top:0,behavior:'smooth'});
+  },900);
+}
+
+envelope.addEventListener('click',openLetter);
+envelope.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' ') openLetter();
+});
+
+</script>
+</body>
+</html>
